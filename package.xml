@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
+  <name>Assembly Annotations</name>
+  <description>Use a dockable panel to link TechDraw balloons to native Assembly BOM columns.</description>
+  <icon>Resources/Icons/AssemblyAnnotations.svg</icon>
+  <version>0.2.0</version>
+  <date>2026-12-07</date>
+  <maintainer email="slowtothrow@gmail.com">MDH</maintainer>
+  <license file="LICENSE">MIT</license>
+  <freecadmin>26.3.0</freecadmin>
+  <url type="repository" branch="main">https://github.com/slowtothrow/AssemblyAnnotations</url>
+  <url type="readme">https://raw.githubusercontent.com/slowtothrow/AssemblyAnnotations/main/Resources/Documents/Overview.md</url>
+  <url type="bugtracker">https://github.com/slowtothrow/AssemblyAnnotations/issues</url>
+  <tag>assembly</tag>
+  <tag>techdraw</tag>
+  <tag>bom</tag>
+  <tag>annotations</tag>
+  <content>
+    <workbench>
+      <name>Assembly Annotations</name>
+      <icon>Resources/Icons/AssemblyAnnotations.svg</icon>
+      <subdirectory>./</subdirectory>
+      <classname>AssemblyAnnotationsWorkbench</classname>
+    </workbench>
+  </content>
+</package>
