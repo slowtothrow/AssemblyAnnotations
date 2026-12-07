@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>Assembly Annotations</name>
-  <description>Use a dockable panel to link TechDraw balloons to native Assembly BOM columns.</description>
+  <description>Link TechDraw balloons to your Assembly BOM so each balloon automatically shows and updates the part's item number, name, or any other BOM value.</description>
   <icon>Resources/Icons/AssemblyAnnotations.svg</icon>
-  <version>0.2.0</version>
+  <version>0.2.1</version>
   <date>2026-12-07</date>
   <maintainer email="slowtothrow@gmail.com">MDH</maintainer>
   <license file="LICENSE">MIT</license>

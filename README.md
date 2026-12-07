@@ -1,94 +1,87 @@
 # Assembly Annotations
 
-A **FreeCAD 26.3+** workbench linking newly created native TechDraw balloons
-to a chosen column in a native Assembly BOM. Version 0.2.0 is a local release
-candidate; it has not been submitted to the Addon Index.
+**Turn TechDraw balloons into live labels from your Assembly's bill of materials.**
 
-![BOM-linked balloon](Resources/Media/bom-linked-balloon.png)
+Assembly Annotations is a FreeCAD workbench that connects TechDraw balloons to
+your Assembly BOM. Turn on linking, place balloons the way you normally do, and
+each balloon automatically shows the item number, part name, or any other BOM
+column for the part it points at. When the BOM value changes, the balloon updates
+with it.
 
-See the [user overview and tool descriptions](Resources/Documents/Overview.md).
+![A TechDraw balloon showing a value from the Assembly BOM, with the Assembly Annotations panel](Resources/Media/bom-linked-balloon.png)
 
-## Workflow and limits
+## What you can do
 
-1. Create a native Assembly BOM and a TechDraw page/view in the same document.
-2. Activate Assembly Annotations and choose the BOM and balloon text column.
-3. Optionally select an explicit fallback BOM item.
-4. Turn **BOM LINKING** on, switch to TechDraw, and create a normal balloon.
-5. Confirm the resolved item/cell in the panel. Save the document normally.
+- **Label balloons from the BOM automatically.** Point a balloon's arrow at a
+  part and its text is filled from the BOM row for that part.
+- **Choose what the balloon shows.** Pick any BOM column: item number, name,
+  part number, quantity, or your own custom columns.
+- **Keep labels up to date.** Each balloon stays linked to its BOM cell, so it
+  updates when the BOM value changes, including after saving and reopening.
+- **Style your balloons.** Set the bubble shape, arrow end, scale, kink length,
+  and text wrapping for new balloons.
+- **Stay in control.** If a part can't be identified with confidence, the
+  balloon is left alone instead of guessing. You can pick the BOM item yourself.
 
-The arrow position, projected edge/vertex selection, or model selection identifies
-the component. Nested Parts/Bodies, repeated links, and rotated/scaled orthographic
-views are supported. Duplicate identities, coincident geometry, cosmetic elements,
-perspective, and section/detail views may remain unresolved; no arbitrary row is
-assigned.
+## Tools
 
-Text uses a native expression such as `BOM.A2`, surviving save/reopen.
-**The cell address is fixed: BOM row/column reordering is not automatically
-remapped.** Verify balloons after structural changes. Existing unlinked balloons
-are not retroactively converted. The native Assembly workbench generates the BOM.
+| Tool | What it does |
+|---|---|
+| **Assembly Annotations Panel** | Opens the panel that holds all settings. It stays open when you switch to TechDraw. |
+| **BOM LINKING (on/off)** | While on, every new TechDraw balloon is linked to the BOM. Turns off automatically when you switch documents or close the panel. |
+| **Assembly BOM** | The BOM to read values from. |
+| **Balloon text column** | Which BOM column appears in the balloon. |
+| **Fallback BOM item** | Optional. The item to use when the arrow's target can't be identified automatically. |
+| **Balloon options** | Bubble shape, arrow end, scale, kink length, and text wrapping. |
 
-The panel persists across workbench changes. Linking turns off on document
-activation, document closure, or panel closure, clearing cached selections.
-Settings and balloon metadata are per document; command/property names remain
-unchanged by the namespace migration.
+## Getting started
 
-## Layout and local installation
+1. Open an assembly that has an **Assembly BOM** (Assembly workbench, then
+   **Create Bill of Materials**) and a **TechDraw page** with a view of the assembly.
+2. Switch to the **Assembly Annotations** workbench. The panel opens.
+3. Choose your BOM and the column you want the balloons to show.
+4. Turn **BOM LINKING** on.
+5. Switch to **TechDraw** and add balloons as usual, pointing the arrow at a part.
+6. Check the panel's status line to confirm which BOM item was used.
+7. Save your document. The links are saved with it.
 
-Runtime code lives in `freecad/assembly_annotations/`; `init_gui.py` registers
-the workbench and defers command/UI imports. `Resources/` contains icons, the
-Addon Manager overview, and screenshots. Do not add a `freecad/__init__.py` or
-modify `sys.path` in runtime code.
+## Good to know
 
-Install the entire repository folder below the directory printed by:
+- **Only new balloons are linked.** Balloons that already exist are not changed.
+- **Works with standard drawing views.** Front, top, side, isometric, and other
+  projection views are supported, including rotated and scaled views.
+  Section, detail, and perspective views are not.
+- **Some parts may need your help.** Identical parts, overlapping edges, or
+  cosmetic lines can make the target ambiguous. When that happens, the panel tells
+  you and you can choose a **Fallback BOM item**.
+- **Re-check balloons after reordering the BOM.** A balloon is linked to a specific
+  BOM cell. Adding, removing, or reordering BOM rows or columns can change which
+  value it shows.
+- **Uses FreeCAD's built-in tools.** No other add-ons are required.
+
+## Installation
+
+**Requires FreeCAD 26.3 or newer.**
+
+**Add-on Manager (recommended):** once listed, open **Tools → Add-on Manager**,
+search for *Assembly Annotations*, click **Install**, and restart FreeCAD.
+
+**Manual install:** download this repository (**Code → Download ZIP**), extract it,
+and place the folder in your FreeCAD `Mod` folder. To find it, run this in FreeCAD's
+Python console:
 
 ```python
-import os, FreeCAD
-print(os.path.join(FreeCAD.getUserAppDataDir(), "Mod"))
+import os, FreeCAD; print(os.path.join(FreeCAD.getUserAppDataDir(), "Mod"))
 ```
 
-Restart FreeCAD after installation. Replace an old installation rather than
-installing legacy and namespaced copies together. On Windows, FreeCAD 26.3 uses
-`%APPDATA%\FreeCAD\v26-3\Mod`, not the 1.1 user directory. A development directory
-junction may point from there to the checkout; keep the checkout in place.
+Restart FreeCAD and choose **Assembly Annotations** from the workbench list.
 
-## Validation
+## Feedback and help
 
-From this repository root, core tests run with `python -m unittest discover -s tests -v`.
-Native tests skip when FreeCAD is unavailable.
+Found a problem or have an idea? Please
+[open an issue](https://github.com/slowtothrow/AssemblyAnnotations/issues).
+Attaching a small example file makes it much easier to help.
 
-For this Windows distribution, standalone bundled Python needs its Qt plugin
-directory explicitly set; this does not change global settings:
+## License
 
-```powershell
-$homeDir = 'C:\Program Files\FreeCAD 26.3'
-$env:QT_PLUGIN_PATH = Join-Path $homeDir 'lib\qt6\plugins'
-$env:QT_QPA_PLATFORM = 'offscreen'
-& (Join-Path $homeDir 'bin\python.exe') -B -m unittest discover -s tests -v
-```
-
-Native tests cover geometry matching, ambiguity, document activation, panel
-observers, live expressions, and save/reopen. Interactive placement and Undo
-still need acceptance testing with representative user assemblies.
-
-## Licensing
-
-Code, tests, icons, documentation, and screenshots are released under the
-[MIT License](LICENSE). Anyone may download, install, use, modify, and
-redistribute them; keep the copyright and license notice with copies.
-
-## Before community publication
-
-Published at [slowtothrow/AssemblyAnnotations](https://github.com/slowtothrow/AssemblyAnnotations),
-branch `main`.
-
-Verify clean Addon Manager installation, overview/image rendering, interactive
-Undo/save/reopen, and obtain independent user feedback before requesting review.
-The current Index rules require a repository and codebase at least 30 days old.
-Update manifest version/date for each published release and use a stable tracked
-branch. Request **Addon - Addition** in [FreeCAD/Addons](https://github.com/FreeCAD/Addons/issues/new/choose),
-not the legacy FreeCAD-addons repository.
-
-Official references: [layout](https://www.freecad.org/dev/academy/topics/layout/),
-[manifest](https://www.freecad.org/dev/academy/topics/manifest/),
-[overview/media](https://www.freecad.org/dev/academy/guides/metadata/),
-[index requirements](https://www.freecad.org/dev/academy/topics/addons-index/).
+Free to download, use, modify, and share under the [MIT License](LICENSE).

@@ -1,39 +1,34 @@
 # Assembly Annotations
 
-Link native TechDraw balloons to values in a native Assembly bill of materials.
-Requires FreeCAD 26.3 or newer.
+Turn TechDraw balloons into live labels from your Assembly's bill of materials.
+Point a balloon at a part and it automatically shows that part's BOM value, such
+as its item number or name, and stays up to date. Requires FreeCAD 26.3 or newer.
 
-![BOM-linked balloon and Assembly Annotations panel](https://raw.githubusercontent.com/slowtothrow/AssemblyAnnotations/main/Resources/Media/bom-linked-balloon.png)
+![A TechDraw balloon showing a value from the Assembly BOM, with the Assembly Annotations panel](https://raw.githubusercontent.com/slowtothrow/AssemblyAnnotations/main/Resources/Media/bom-linked-balloon.png)
 
 ## Tools
 
-- **Assembly Annotations Panel** opens a dockable panel that stays available
-  when you switch to TechDraw.
-- **BOM Linking** enables or disables linking of newly created native balloons.
-  Switching documents or closing the panel turns linking off.
-- **Assembly BOM / Balloon text column** chooses the native BOM and column.
-  A balloon's text is a native expression referencing that cell.
-- **Fallback BOM item** explicitly selects a row when automatic ownership is
-  unresolved; ambiguous geometry is never assigned an arbitrary row.
-- **Balloon options** sets the bubble, leader end, scale, kink, and wrapping.
+- **Assembly Annotations Panel**: opens the settings panel. It stays open when
+  you switch to TechDraw.
+- **BOM LINKING (on/off)**: while on, each new TechDraw balloon is linked to the BOM.
+- **Assembly BOM / Balloon text column**: choose the BOM and the column to show.
+- **Fallback BOM item**: choose an item yourself when a part can't be identified.
+- **Balloon options**: bubble shape, arrow end, scale, kink length, and text wrapping.
 
-## Quick start
+## How to use it
 
-1. Create a native Assembly BOM and a TechDraw page with an orthographic part view.
-2. Activate Assembly Annotations and choose the BOM and text column.
-3. Turn **BOM LINKING** on, switch to TechDraw, and use its normal balloon command.
-4. Put the arrow on a component. Read the panel status to confirm the linked item.
-5. Save normally. The text expression remains live after reopening the document.
+1. Create an Assembly BOM and a TechDraw page with a view of your assembly.
+2. Switch to Assembly Annotations and choose the BOM and column.
+3. Turn **BOM LINKING** on, switch to TechDraw, and add balloons as usual.
+4. Point each arrow at a part. The panel confirms which BOM item was used.
+5. Save normally. The balloon text stays linked after reopening.
 
-## Important limits
+## Good to know
 
-This is a local release candidate, not an indexed community release.
-Only newly created balloons are linked. Automatic identification supports
-orthographic part/projection views, not section, detail, or perspective views.
-Duplicate identities and coincident geometry can require an explicit fallback.
-
-**A linked cell address is fixed at creation. Reordering BOM rows or columns
-can change its meaning.** Verify balloons after structural BOM changes.
-Automatic identity-based remapping is not implemented.
-
-No separate BillOfMaterials addon is required; this uses the built-in Assembly BOM.
+- Only new balloons are linked. Existing balloons are not changed.
+- Standard projection views are supported. Section, detail, and perspective views are not.
+- If a part can't be identified with confidence, nothing is guessed. Use a
+  Fallback BOM item instead.
+- A balloon is linked to a specific BOM cell. Re-check balloons after adding,
+  removing, or reordering BOM rows or columns.
+- Uses FreeCAD's built-in Assembly BOM. No other add-ons are needed.
